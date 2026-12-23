@@ -46,6 +46,7 @@
 
 	const articleAccent = $derived(articleAccentColor(article));
 	const publicArticle = $derived(isPublicArticle(article));
+	const showLunaSolSocialEmbeds = $derived(article.slug === 'gpt-6-luna-vs-sol-benchmarks');
 	const canopyPost = $derived(publicArticle && site.id === 'canopy');
 	const shortPost = $derived(canopyPost && article.readingMinutes <= 3);
 	const focalImage = $derived(articleFocalImage(article));
@@ -293,6 +294,29 @@
 		{/if}
 
 		<div class="article-column">
+			{#if showLunaSolSocialEmbeds}
+				<section class="article-social-embeds" aria-label="Related posts and cost visualization">
+					<div class="article-social-embeds__heading">
+						<p class="eyebrow">The conversation around the chart</p>
+						<a href="https://fc4rgpnygo9f.postplan.dev/" target="_blank" rel="noreferrer">Open Theo’s interactive Intelligence Index vs. cost chart ↗</a>
+					</div>
+					<div class="article-social-embeds__grid">
+						<figure class="article-social-embed">
+							<a class="article-social-embed__image-link" href="https://x.com/cognition/status/2102463672224543018" target="_blank" rel="noreferrer">
+								<img src="https://pbs.twimg.com/media/HS1y80tasAAaBSt?format=webp&amp;name=large" alt="Cognition’s FrontierCode 1.1 Extended chart comparing score and cost per rollout for GPT-6 and other models" width="2048" height="1653" loading="lazy" referrerpolicy="no-referrer" />
+							</a>
+							<figcaption>Cognition says GPT-6 Sol matches GPT-5.6 Sol’s score at 61% lower task cost, while GPT-6 Luna scores higher than GPT-5.6 Luna at about one-quarter the cost in this FrontierCode 1.1 Extended comparison. These are Cognition’s reported figures. <a href="https://x.com/cognition/status/2102463672224543018" target="_blank" rel="noreferrer">View the post on X ↗</a></figcaption>
+						</figure>
+						<figure class="article-social-embed">
+							<a class="article-social-embed__image-link" href="https://x.com/theo/status/2102532392510750922" target="_blank" rel="noreferrer">
+								<img src="https://pbs.twimg.com/media/HS2xzaNbAAA5axM?format=webp&amp;name=large" alt="Theo’s chart of Artificial Analysis Intelligence Index versus cost per task, with a linear/log toggle" width="2048" height="1402" loading="lazy" referrerpolicy="no-referrer" />
+							</a>
+							<figcaption>Theo’s Artificial Analysis Intelligence Index vs. cost chart; its interactive version switches between linear and log cost scales. <a href="https://x.com/theo/status/2102532392510750922" target="_blank" rel="noreferrer">View the post on X ↗</a></figcaption>
+						</figure>
+					</div>
+					<p class="article-social-embeds__note">The linked interactive chart uses Artificial Analysis data and lets you switch the cost axis between linear and logarithmic scales. The graphics are served from X’s image CDN, and each one links to its original post.</p>
+				</section>
+			{/if}
 			<article class="article-shell"><SafeHtml class="article-inner" html={article.html} /></article>
 
 			{#if canopyPost}{@render topicTags()}{/if}
