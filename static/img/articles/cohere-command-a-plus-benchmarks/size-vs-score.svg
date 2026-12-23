@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 470" role="img" aria-labelledby="t d">
+<title id="t">Open-weight model size against Intelligence Index v5.1</title>
+<desc id="d">Kimi K3.1 Pro 2800B scores 43; DeepSeek V4.1 Flash 1214 552B scores 38; Mistral 5 Flash 422B scores 37; Amazon Ergo 1100B scores 35; Mistral 5 Nano 95B scores 33; Tencent Hy4 774B scores 32; Muse Glimmer 1.5 30B scores 31; Ling 3.2 Flash 560B scores 29; ERNIE 5.5 Flash Preview 280B scores 29; Inkling 2 Small 594B scores 28; MiMo-V2.6-Pro 1020B scores 27; GLM-5.3-Flash 320B scores 26; Mistral Large 4 1050B scores 24; Qwen4 35B A3B 35B scores 24; Tencent Hy4 Flash 220B scores 22; Inkling 2 Mini 26B scores 19; Beam 1.0 501B scores 15; Nemotron 3.5 Super VL 120B scores 13; Command A+ 218B scores 6; North Mini Code 30B scores 3</desc>
+<rect width="780" height="470" rx="12" fill="#ffffff"/>
+<g font-family="Segoe UI, system-ui, -apple-system, sans-serif">
+<text x="24.0" y="36.0" font-size="18" fill="#111827" text-anchor="start" font-weight="600">Open-weight models by size and score</text>
+<text x="24.0" y="58.0" font-size="13" fill="#4b5563" text-anchor="start" font-weight="400">Total parameters (log scale) against Intelligence Index v5.1.</text>
+<line x1="60" x2="750" y1="430.0" y2="430.0" stroke="#e5e7eb"/><text x="50.0" y="434.0" font-size="12" fill="#4b5563" text-anchor="end" font-weight="400">0</text>
+<line x1="60" x2="750" y1="360.8" y2="360.8" stroke="#e5e7eb"/><text x="50.0" y="364.8" font-size="12" fill="#4b5563" text-anchor="end" font-weight="400">10</text>
+<line x1="60" x2="750" y1="291.6" y2="291.6" stroke="#e5e7eb"/><text x="50.0" y="295.6" font-size="12" fill="#4b5563" text-anchor="end" font-weight="400">20</text>
+<line x1="60" x2="750" y1="222.4" y2="222.4" stroke="#e5e7eb"/><text x="50.0" y="226.4" font-size="12" fill="#4b5563" text-anchor="end" font-weight="400">30</text>
+<line x1="60" x2="750" y1="153.2" y2="153.2" stroke="#e5e7eb"/><text x="50.0" y="157.2" font-size="12" fill="#4b5563" text-anchor="end" font-weight="400">40</text>
+<line x1="60" x2="750" y1="84.0" y2="84.0" stroke="#e5e7eb"/><text x="50.0" y="88.0" font-size="12" fill="#4b5563" text-anchor="end" font-weight="400">50</text>
+<text x="112.8" y="450.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="400">30B</text>
+<text x="269.6" y="450.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="400">100B</text>
+<text x="412.7" y="450.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="400">300B</text>
+<text x="569.5" y="450.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="400">1T</text>
+<text x="712.5" y="450.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="400">3T</text>
+<circle cx="703.6" cy="132.0" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<text x="693.6" y="122.0" font-size="13" fill="#111827" text-anchor="end" font-weight="400">Kimi K3.1 Pro</text>
+<circle cx="492.1" cy="169.3" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<text x="492.1" y="157.3" font-size="13" fill="#111827" text-anchor="middle" font-weight="400">DeepSeek V4.1 Flash 1214</text>
+<circle cx="457.1" cy="176.3" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<text x="447.1" y="192.3" font-size="13" fill="#111827" text-anchor="end" font-weight="400">Mistral 5 Flash</text>
+<circle cx="581.9" cy="189.0" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<circle cx="262.9" cy="199.7" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<text x="262.9" y="187.7" font-size="13" fill="#111827" text-anchor="middle" font-weight="400">Mistral 5 Nano</text>
+<circle cx="536.1" cy="207.1" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<circle cx="112.8" cy="215.8" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<text x="112.8" y="203.8" font-size="13" fill="#111827" text-anchor="middle" font-weight="400">Muse Glimmer 1.5</text>
+<circle cx="494.0" cy="226.1" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<circle cx="403.7" cy="229.9" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<circle cx="501.6" cy="237.9" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<circle cx="572.0" cy="240.2" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<circle cx="421.1" cy="250.8" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<circle cx="575.8" cy="261.1" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<text x="587.8" y="266.1" font-size="13" fill="#111827" text-anchor="start" font-weight="400">Mistral Large 4</text>
+<circle cx="132.9" cy="264.5" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<text x="144.9" y="269.5" font-size="13" fill="#111827" text-anchor="start" font-weight="400">Qwen4 35B A3B</text>
+<circle cx="372.3" cy="276.0" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<text x="384.3" y="281.0" font-size="13" fill="#111827" text-anchor="start" font-weight="400">Tencent Hy4 Flash</text>
+<circle cx="94.2" cy="298.5" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<circle cx="479.5" cy="323.4" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<text x="491.5" y="328.4" font-size="13" fill="#111827" text-anchor="start" font-weight="400">Beam 1.0</text>
+<circle cx="293.3" cy="343.4" r="6" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+<text x="305.3" y="348.4" font-size="13" fill="#111827" text-anchor="start" font-weight="400">Nemotron 3.5 Super VL</text>
+<circle cx="371.1" cy="389.1" r="8" fill="#b4235a" stroke="#fff" stroke-width="2"/>
+<text x="371.1" y="375.1" font-size="13" fill="#b4235a" text-anchor="middle" font-weight="600">Command A+</text>
+<circle cx="112.8" cy="407.4" r="8" fill="#b4235a" stroke="#fff" stroke-width="2"/>
+<text x="124.8" y="399.4" font-size="13" fill="#b4235a" text-anchor="start" font-weight="600">North Mini Code</text>
+</g></svg>

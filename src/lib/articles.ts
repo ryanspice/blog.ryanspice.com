@@ -17,6 +17,7 @@ import {
 	type SupportedLocale
 } from './i18n/locales';
 import { safeInlineHtml, type SafeHtml } from './safe-html';
+import { resolveSiteId } from './site-config';
 
 export type NavItem = {
 	label: string;
@@ -141,7 +142,13 @@ const articleAccents: Record<string, string> = {
 
 // NOTE: renderMarkdown is async (unified pipeline + server-only Shiki highlighting), so article parsing is async as well.
 // Top-level await is supported by Vite/SvelteKit and keeps the export contract unchanged.
-const parsedArticles = await Promise.all([...Object.entries(modules), ...Object.entries(localizedModules)].map(([path, raw]) => parseArticle(path, raw)));
+// `sites` frontmatter limits an article to the listed site builds; articles without it appear on every site.
+const buildSiteId = resolveSiteId(process.env.PUBLIC_SITE_ID ?? process.env.BLOG_SITE_ID);
+const parsedArticles = await Promise.all(
+	[...Object.entries(modules), ...Object.entries(localizedModules)]
+		.filter(([, raw]) => isArticleForSite(raw, buildSiteId))
+		.map(([path, raw]) => parseArticle(path, raw))
+);
 
 export const articles: Article[] = addArticleImageDiagnostics(normalizeArticleResourceLinks(parsedArticles))
 	.sort((a, b) => effectivePublishDate(b).localeCompare(effectivePublishDate(a)) || a.title.localeCompare(b.title));
@@ -239,6 +246,11 @@ export function getRelatedArticles(
 		.sort((left, right) => effectivePublishDate(right).localeCompare(effectivePublishDate(left)) || left.title.localeCompare(right.title));
 
 	return [...ranked, ...fallback].slice(0, limit);
+}
+
+function isArticleForSite(raw: string, siteId: string): boolean {
+	const sites = arrayValue(parseFrontmatter(raw).frontmatter.sites);
+	return sites.length === 0 || sites.includes(siteId);
 }
 
 async function parseArticle(path: string, raw: string): Promise<Article> {
