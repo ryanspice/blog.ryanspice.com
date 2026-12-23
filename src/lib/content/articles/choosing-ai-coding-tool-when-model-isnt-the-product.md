@@ -7,7 +7,8 @@ draft_type: "essay"
 date: "2026-08-10"
 updated_date: "2026-08-10"
 release_date: "2026-08-10"
-sites: ["none"]
+sites:
+  - "none"
 release_time: "20:07"
 summary: "A field note on five things you are actually choosing when you pick an AI coding harness — stack layers instead of benchmarks, attention cost instead of feel."
 seo_description: "When you pick an AI coding tool you are not choosing a model — you are choosing a stack. This article walks the five layers (provider, routing, harness, control surface, repository) and explains why attention cost, not benchmarks, is what actually decides which tool you open."

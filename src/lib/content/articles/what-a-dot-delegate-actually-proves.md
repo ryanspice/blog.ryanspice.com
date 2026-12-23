@@ -12,7 +12,8 @@ draft_type: "field-note"
 date: "2026-12-15"
 updated_date: "2026-12-17"
 release_date: "2026-12-15"
-sites: ["canopy"]
+sites:
+  - "canopy"
 release_time: "17:40"
 image: "/img/articles/what-a-dot-delegate-actually-proves/limit-ribbon.webp"
 image_position: "center center"

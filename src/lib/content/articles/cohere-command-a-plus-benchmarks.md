@@ -29,7 +29,6 @@ tags:
 credits:
   - "Ryan Spice"
 related_posts:
-  - "cohere-transcribe-keyboard-dictation"
   - "where-the-tokens-went"
 references:
   - "Artificial Analysis: LLM leaderboard|https://artificialanalysis.ai/leaderboards/models"
@@ -42,13 +41,12 @@ references:
   - "BetaKit: Canada to invest up to $1.6 billion in Cohere|https://betakit.com/canada-to-invest-up-to-1-6-billion-in-ai-firm-cohere/"
   - "The Hub: the case against the investment|https://thehub.ca/2026/10/30/why-ottawas-cohere-ai-investment-is-a-major-red-flag/"
 further_reading:
-  - "The Good Cohere Model Is in My Keyboard|/2026/12/23/cohere-transcribe-keyboard-dictation/"
   - "Where My Tokens Went: Savant, Astra 6.3 and Helium|/2026/12/22/where-the-tokens-went/"
 ---
 
 # Canada Is Backing Cohere. Its Best Language Model Scores 6.
 
-Cohere has been taking a beating on Twitter for being Canada's biggest AI company without a good model to show for it. I checked the scoreboard, and the complaint holds up.
+Canadian Twitter has been going after Cohere. Some of it is about [$1.6 billion in public money](https://x.com/LeslynLewis/status/2115932184682914187), and some is [critics saying the CEO blocked them](https://x.com/TPCan_Official/status/2134811472802762996). Defenders say people are [rooting against their own](https://x.com/benlewandowski_/status/2135423530304950425). [One post](https://x.com/SaysSimulation/status/2134417427517816847) put Canada's top AI company at "about #50 globally." That part I can check, and it holds up.
 
 On the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models), Claude Opus 5.6 scores 65 and GPT-6.3 Astra scores 61. [Command A+](https://artificialanalysis.ai/models/command-a-plus), Cohere's top language model, scores **6**. Its coding model, [North Mini Code](https://artificialanalysis.ai/models/north-mini-code), scores **3**. Those are the two lowest results among the 43 models with a current score.
 
@@ -78,9 +76,9 @@ The [current index](https://artificialanalysis.ai/methodology/intelligence-bench
 
 ## What's fair to Cohere
 
-**Command A+ is old.** It came out in May, which makes it the oldest model with a current score. It is also still the newest Command model in [Cohere's documentation](https://docs.cohere.com/docs/models), so it's the one you'd be buying.
+**Command A+ is old.** It came out in May, which makes it the oldest model with a current score. It's also still the newest Command model in [Cohere's documentation](https://docs.cohere.com/docs/models).
 
-**The index got harder.** Cohere's [launch post](https://cohere.com/blog/command-a-plus) claims a 37 on this same index. The test suite has been rebuilt since then, so 37 and 6 are different scales, and the model didn't get worse. GPT-6 Luna dropped too, from 38 to 24.
+**The index got harder.** Cohere's [launch post](https://cohere.com/blog/command-a-plus) claims a 37 on this same index. The test suite has been rebuilt since then, so 37 and 6 are different scales, and the model didn't get worse.
 
 **It knows when to stop talking.** On the index's knowledge test, Command A+ got 10% of the questions right. Of the ones it missed, though, it gave a flat wrong answer only 14% of the time. Opus 5.6 did that 31% of the time and GPT-6.3 Astra 64%.
 
@@ -94,7 +92,7 @@ My complaint is narrower. Cohere has promised at least 1,000 new technical jobs 
 
 Nobody needs Cohere to beat Opus. Matching Mistral at 37 would change the conversation.
 
-Cohere can build a great model. Its speech model is excellent, and [I put it in my keyboard](/2026/12/23/cohere-transcribe-keyboard-dictation/).
+Cohere can build a great model. Its speech model is excellent, and it's in my keyboard. That's tomorrow's post.
 
 ## What I verified
 
