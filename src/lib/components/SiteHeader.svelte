@@ -7,6 +7,7 @@
 	import { pathWithLocale, type SupportedLocale } from '$lib/i18n/locales';
 
 	type Props = {
+		compactMenu?: boolean;
 		brandLabel?: string;
 		brandInitials?: string;
 		navLinks?: NavItem[];
@@ -16,6 +17,7 @@
 	};
 
 	let {
+		compactMenu = false,
 		brandLabel = 'Ryan Spice / Canopy Digital',
 		brandInitials = 'RS',
 		navLinks = [],
@@ -101,11 +103,20 @@
 
 		<div class="nav-cluster">
 			{#if visibleNavLinks.length}
-				<div class="nav-links">
-					{#each visibleNavLinks as item, index (item.href + ':' + index)}
-						<a href={hrefFor(item.href)}>{item.label}</a>
-					{/each}
-				</div>
+				{#snippet links()}
+					<div class="nav-links">
+						{#each visibleNavLinks as item, index (item.href + ':' + index)}
+							<a href={hrefFor(item.href)}>{item.label}</a>
+						{/each}
+					</div>
+				{/snippet}
+				{@render links()}
+				{#if compactMenu}
+					<details class="article-menu">
+						<summary>Menu</summary>
+						{@render links()}
+					</details>
+				{/if}
 			{/if}
 
 			<button

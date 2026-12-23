@@ -1317,3 +1317,114 @@ html.article-search-active .site-shell--canopy .article-filter-bar {
 		display: none;
 	}
 }
+
+/* Keep the title and prose on the same sheet for published Canopy posts. */
+.site-shell--canopy .article-page--public :is(.hero, .layout) {
+	display: block;
+	width: min(820px, calc(100% - 32px));
+	margin-inline: auto;
+	background: #fffdf7;
+	padding: 0;
+}
+
+.site-shell--canopy .article-page--public .hero {
+	margin-top: clamp(12px, 3vw, 36px);
+	border-top: 4px solid var(--canopy-evergreen);
+}
+
+.site-shell--canopy .article-page--public :is(.article-hero-copy, .article-shell) {
+	box-sizing: border-box;
+	width: 100%;
+	padding: clamp(18px, 4vw, 42px);
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+.site-shell--canopy .article-page--public .article-shell {
+	padding-top: 0;
+}
+
+.site-shell--canopy .article-page--public .article-inner > p:first-of-type {
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+.site-shell--canopy .article-page--public .article-public-hero img {
+	height: auto;
+	max-height: 340px;
+	object-fit: contain;
+	border: 0;
+	box-shadow: none;
+}
+
+.site-shell--canopy .article-page--public .article-column > .tag-row {
+	margin-inline: clamp(18px, 4vw, 42px);
+}
+
+.article-menu {
+	display: none;
+}
+
+@media (max-width: 850px) {
+	.site-shell--canopy .article-page--public .article-hero-copy::after,
+	.site-shell--canopy .article-page--public .nav-cluster > .nav-links {
+		display: none;
+	}
+
+	.site-shell--canopy .article-page--public .nav-action span {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.site-shell--canopy .article-page--public .nav {
+		display: flex;
+		flex-flow: row nowrap;
+		justify-content: space-between;
+	}
+
+	.site-shell--canopy .article-page--public :is(.nav-branding, .nav-cluster) {
+		width: auto;
+		flex: 0 1 auto;
+	}
+
+	.site-shell--canopy .article-page--public .nav-cluster {
+		display: flex;
+		flex-wrap: nowrap;
+		gap: 4px;
+	}
+
+	.site-shell--canopy .article-page--public .site-header {
+		position: relative;
+		z-index: 20;
+		overflow: visible;
+	}
+
+	.article-menu {
+		display: block;
+		position: relative;
+	}
+
+	.article-menu summary {
+		cursor: pointer;
+		padding: 10px 6px;
+		font-weight: 700;
+	}
+
+	.site-shell--canopy .article-page--public .article-menu .nav-links {
+		position: absolute;
+		z-index: 5;
+		inset: 100% 0 auto auto;
+		display: grid;
+		justify-content: stretch;
+		width: 190px;
+		padding: 12px;
+		background: #fffdf7;
+		border: 1px solid var(--canopy-evergreen);
+		box-shadow: 0 8px 20px rgb(44 62 47 / 12%);
+	}
+}

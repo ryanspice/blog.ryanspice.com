@@ -4,15 +4,16 @@
 
 	type Props = {
 		article: Article;
+		showStatus?: boolean;
 	};
 
-	let { article }: Props = $props();
+	let { article, showStatus = true }: Props = $props();
 </script>
 
 <aside class="rail-card" aria-label={article.design.railTitle}>
 	<h2>{article.design.railTitle}</h2>
 	<SafeHtml as="p" html={article.design.railBodyHtml} />
-	{#if article.design.railStatusItems?.length}
+	{#if showStatus && article.design.railStatusItems?.length}
 		<div class="status-grid" aria-label="Publishing controls">
 			{#each article.design.railStatusItems as item, index (item.label + ':' + index)}
 				<div class="status-pill"><span>{item.label}</span><strong>{item.value}</strong></div>
