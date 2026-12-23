@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" role="img" aria-labelledby="t d">
+<title id="t">Word error rate and CPU speed for three local speech models</title>
+<desc id="d">Whisper Base: English 9.88%, French 27.91%, 19.33 times real time on CPU; Whisper Large v3 Turbo: English 4.38%, French 5.51%, 1.43 times real time on CPU; Cohere Transcribe 2 Nano: English 4.05%, French 4.86%, 18.93 times real time on CPU</desc>
+<rect width="780" height="500" rx="12" fill="#ffffff"/>
+<g font-family="Segoe UI, system-ui, -apple-system, sans-serif">
+<text x="24.0" y="36.0" font-size="18" fill="#111827" text-anchor="start" font-weight="600">Small enough to be quick, accurate enough to keep</text>
+<text x="24.0" y="58.0" font-size="13" fill="#4b5563" text-anchor="start" font-weight="400">Q8 files in transcribe.cpp. Published by the project that converted them, not measured by me.</text>
+<text x="24.0" y="96.0" font-size="14" fill="#111827" text-anchor="start" font-weight="600">English word error rate, FLEURS (lower is better)</text>
+<text x="238.0" y="127.0" font-size="14" fill="#111827" text-anchor="end" font-weight="400">Whisper Base</text>
+<rect x="250" y="112" width="144.9" height="20" rx="3" fill="#94a3b8"/><text x="402.9" y="127.0" font-size="14" fill="#111827" text-anchor="start" font-weight="600">9.88%</text>
+<text x="238.0" y="159.0" font-size="14" fill="#111827" text-anchor="end" font-weight="400">Whisper Large v3 Turbo</text>
+<rect x="250" y="144" width="64.2" height="20" rx="3" fill="#94a3b8"/><text x="322.2" y="159.0" font-size="14" fill="#111827" text-anchor="start" font-weight="600">4.38%</text>
+<text x="238.0" y="191.0" font-size="14" fill="#b4235a" text-anchor="end" font-weight="600">Cohere Transcribe 2 Nano</text>
+<rect x="250" y="176" width="59.4" height="20" rx="3" fill="#b4235a"/><text x="317.4" y="191.0" font-size="14" fill="#111827" text-anchor="start" font-weight="600">4.05%</text>
+<text x="24.0" y="236.0" font-size="14" fill="#111827" text-anchor="start" font-weight="600">French word error rate, FLEURS (lower is better)</text>
+<text x="238.0" y="267.0" font-size="14" fill="#111827" text-anchor="end" font-weight="400">Whisper Base</text>
+<rect x="250" y="252" width="409.3" height="20" rx="3" fill="#94a3b8"/><text x="667.3" y="267.0" font-size="14" fill="#111827" text-anchor="start" font-weight="600">27.91%</text>
+<text x="238.0" y="299.0" font-size="14" fill="#111827" text-anchor="end" font-weight="400">Whisper Large v3 Turbo</text>
+<rect x="250" y="284" width="80.8" height="20" rx="3" fill="#94a3b8"/><text x="338.8" y="299.0" font-size="14" fill="#111827" text-anchor="start" font-weight="600">5.51%</text>
+<text x="238.0" y="331.0" font-size="14" fill="#b4235a" text-anchor="end" font-weight="600">Cohere Transcribe 2 Nano</text>
+<rect x="250" y="316" width="71.3" height="20" rx="3" fill="#b4235a"/><text x="329.3" y="331.0" font-size="14" fill="#111827" text-anchor="start" font-weight="600">4.86%</text>
+<text x="24.0" y="376.0" font-size="14" fill="#111827" text-anchor="start" font-weight="600">Speed on a Ryzen 4750U laptop CPU, times real time (higher is better)</text>
+<text x="238.0" y="407.0" font-size="14" fill="#111827" text-anchor="end" font-weight="400">Whisper Base</text>
+<rect x="250" y="392" width="405.0" height="20" rx="3" fill="#94a3b8"/><text x="663.0" y="407.0" font-size="14" fill="#111827" text-anchor="start" font-weight="600">19.3×</text>
+<text x="238.0" y="439.0" font-size="14" fill="#111827" text-anchor="end" font-weight="400">Whisper Large v3 Turbo</text>
+<rect x="250" y="424" width="30.0" height="20" rx="3" fill="#94a3b8"/><text x="288.0" y="439.0" font-size="14" fill="#111827" text-anchor="start" font-weight="600">1.4×</text>
+<text x="238.0" y="471.0" font-size="14" fill="#b4235a" text-anchor="end" font-weight="600">Cohere Transcribe 2 Nano</text>
+<rect x="250" y="456" width="396.6" height="20" rx="3" fill="#b4235a"/><text x="654.6" y="471.0" font-size="14" fill="#111827" text-anchor="start" font-weight="600">18.9×</text>
+</g></svg>
