@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { hasRyanBlogUpgrade } from './assert-ryan-blog-https.mjs';
 
 const root = process.cwd();
 const adapterMode = process.env.ADAPTER_MODE ?? 'php-static';
@@ -156,6 +157,10 @@ for (const protectedPath of protectedPaths) {
 const htaccessPath = path.join(buildDir, '.htaccess');
 if (fs.existsSync(htaccessPath)) {
 	const htaccess = readText(htaccessPath);
+	if (!hasRyanBlogUpgrade(htaccess)) {
+		console.error('fail: build/.htaccess missing the exact first Ryan-only HTTPS upgrade');
+		failed = true;
+	}
 	if (!/RewriteEngine\s+On/i.test(htaccess)) {
 		console.error('fail: build/.htaccess missing RewriteEngine On');
 		failed = true;

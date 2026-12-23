@@ -14,7 +14,7 @@
     "build:blog:ryan": "pnpm run build:blog",
     "build:blog:canopy": "pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/Build-BlogStatic.ps1 -Clean -SiteId canopy -PublicSiteUrl https://blog.canopydigital.ca",
     "preview": "vite preview --host 127.0.0.1",
-    "test:unit": "vitest run",
+    "test:unit": "node --test scripts/tests/blog-https-overlay.test.mjs && vitest run",
     "test:e2e": "playwright test",
     "test:mobile": "pnpm run test:unit && pnpm run test:e2e --project=mobile",
     "audit:files": "node ./scripts/audit-files.mjs",

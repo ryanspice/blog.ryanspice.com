@@ -1,6 +1,13 @@
 <IfModule mod_rewrite.c>
 	RewriteEngine On
 
+	# Upgrade the personal blog before feeds, retired posts, files or the PHP router.
+	# The overlay is shared with Canopy. Do not redirect its host or a local preview.
+	# This rule expects TLS termination here; use an edge redirect behind a TLS proxy.
+	RewriteCond %{HTTP_HOST} ^blog\.ryanspice\.com\.?(?::80)?$ [NC]
+	RewriteCond %{HTTPS} !=on
+	RewriteRule ^ https://blog.ryanspice.com%{REQUEST_URI} [R=308,L]
+
 	# Retired duplicate PixelBoats posts now consolidate into the canonical June 25 article.
 	RewriteRule ^2026/06/26/pixelboats-morning-watch-2026-06-26/?$ /2026/06/25/pixelboats-morning-watch-2026-06-25/ [R=308,L]
 	RewriteRule ^2026/07/02/pixelboats-morning-watch-2026-07-02/?$ /2026/06/25/pixelboats-morning-watch-2026-06-25/ [R=308,L]

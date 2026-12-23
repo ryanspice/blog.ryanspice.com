@@ -4,8 +4,8 @@
 	import { articleTagIndexHref, type ArticleIndexStatus } from '$lib/article-browse';
 	import { articleAccentColor } from '$lib/article-accent';
 	import { articleFocalImage } from '$lib/article-focal-images';
-	import { isPublicArticle } from '$lib/article-publication';
 	import { articleHref } from '$lib/article-links';
+	import { isPublicArticle } from '$lib/article-publication';
 	import {
 		ARTICLE_SHARE_IMAGE_HEIGHT,
 		ARTICLE_SHARE_IMAGE_WIDTH,
@@ -47,6 +47,8 @@
 	const articleAccent = $derived(articleAccentColor(article));
 	const publicArticle = $derived(isPublicArticle(article));
 	const showLunaSolSocialEmbeds = $derived(article.slug === 'gpt-6-luna-vs-sol-benchmarks');
+	const canopyPost = $derived(publicArticle && site.id === 'canopy');
+	const shortPost = $derived(canopyPost && article.readingMinutes <= 3);
 	const focalImage = $derived(articleFocalImage(article));
 	const focalImageIsDiagram = $derived(Boolean(focalImage?.src.toLowerCase().includes('.svg')));
 	const previewTransitionName = $derived(articlePreviewTransitionName(article.slug));
@@ -122,10 +124,12 @@
 	{/each}
 </svelte:head>
 
-<JsonLd value={jsonLd} />
+{#if publicArticle}
+	<JsonLd value={jsonLd} />
+{/if}
 
 <div
-	class={`article-page theme-${article.design.variant} has-command-bar${focalImage ? ' has-focal-image' : ''}`}
+	class={`article-page theme-${article.design.variant} has-command-bar${focalImage ? ' has-focal-image' : ''}${publicArticle ? ' article-page--public' : ''}`}
 	style:--article-accent={articleAccent}
 	style:--article-focal-image={focalImage ? cssImageUrl(focalImage.src) : undefined}
 	style:--article-focal-position={focalImage ? focalImage.position ?? 'center center' : undefined}
@@ -133,6 +137,7 @@
 	<ArticleBackgroundLayer {article} />
 	<div class="read-progress" data-scroll-progress></div>
 	<SiteHeader
+		compactMenu={canopyPost}
 		brandLabel={site.brandLabel}
 		brandInitials={site.brandInitials}
 		navLinks={headerNavLinks}
@@ -140,6 +145,14 @@
 		showDevLogLink={site.showDevLogLinks}
 		showOwnerLinks={site.showOwnerControls}
 	/>
+
+	{#snippet topicTags()}
+			<div class="tag-row" aria-label={ui.article.tags}>
+				{#each article.design.tags as tag, index (tag + ':' + index)}
+					<a class="tag tag-link" href={articleTagIndexHref(tag, article.status as ArticleIndexStatus)}>{tag}</a>
+				{/each}
+			</div>
+	{/snippet}
 
 	<section class="hero">
 		<div class="article-hero-visual" aria-hidden="true">
@@ -172,25 +185,69 @@
 		<div class="article-hero-copy" style:view-transition-name={previewTransitionName}>
 			<div class="eyebrow">{article.design.eyebrow}</div>
 			<h1 style:view-transition-name={titleTransitionName}>{article.title}</h1>
-			<p class="article-byline"><time datetime={article.date}>{article.dateLabel}</time></p>
+			{#if publicArticle}
+				<p class="article-publication-meta">
+					<span>{canopyPost ? article.draftType.replaceAll('-', ' ') : article.credits[0] ?? site.brandLabel}</span>
+					<span aria-hidden="true">·</span>
+					<time datetime={article.date}>{article.dateLabel}</time>
+					<span aria-hidden="true">·</span>
+					<span>{article.readingMinutes} {article.locale === 'fr' ? 'min de lecture' : 'min read'}</span>
+					{#if article.updatedDate !== article.date}
+						<span aria-hidden="true">·</span>
+						<span>{ui.article.updated} {article.updatedDateLabel}</span>
+					{/if}
+				</p>
+			{:else}
+				<p class="article-byline"><time datetime={article.date}>{article.dateLabel}</time></p>
 
-			<dl class="meta-grid article-meta" aria-label="Article metadata">
-				<div><dt>{ui.article.articleInfo}</dt><dd>{articleInfo}</dd></div>
-				<div><dt>{ui.article.readTime}</dt><dd>{article.readingMinutes} min</dd></div>
-				<div><dt>{ui.article.type}</dt><dd>{article.draftType.replaceAll('-', ' ')}</dd></div>
-				{#if article.releaseDateLabel}
-					<div><dt>{ui.article.release}</dt><dd>{article.releaseDateLabel}</dd></div>
-				{/if}
-			</dl>
+				<dl class="meta-grid article-meta" aria-label="Article metadata">
+					<div><dt>{ui.article.articleInfo}</dt><dd>{articleInfo}</dd></div>
+					<div><dt>{ui.article.readTime}</dt><dd>{article.readingMinutes} min</dd></div>
+					<div><dt>{ui.article.type}</dt><dd>{article.draftType.replaceAll('-', ' ')}</dd></div>
+					{#if article.releaseDateLabel}
+						<div><dt>{ui.article.release}</dt><dd>{article.releaseDateLabel}</dd></div>
+					{/if}
+				</dl>
+			{/if}
 
 			<p class="dek">{article.summary}</p>
-			<div class="tag-row" aria-label={ui.article.tags}>
-				{#each article.design.tags as tag, index (tag + ':' + index)}
-					<a class="tag tag-link" href={articleTagIndexHref(tag, article.status as ArticleIndexStatus)}>{tag}</a>
-				{/each}
+			{#if !canopyPost}{@render topicTags()}{/if}
+			{#if publicArticle && focalImage}
+				<figure class="article-public-hero">
+					<img src={focalImage.src} alt={focalImage.alt} loading="eager" decoding="async" />
+					{#if focalImage.credit}
+						<figcaption>{focalImage.credit}</figcaption>
+					{/if}
+				</figure>
+			{/if}
+			{#if publicArticle && !shortPost && article.toc.length}
+				<details class="toc-accordion article-toc article-toc--mobile" aria-label="Table of contents">
+					<summary><span>{article.design.tocTitle}</span><strong>{article.toc.length} sections</strong></summary>
+					<div class="toc-accordion-panel">
+						{#each article.toc as item, index (item.id + ':' + index)}
+							<a class:toc-l3={item.level === 3} class:toc-l2={item.level === 2} href={`#${item.id}`}>{item.text}</a>
+						{/each}
+					</div>
+				</details>
+			{/if}
+			<div class="article-inline-actions" aria-label="Article commands">
+				<a class="cmd" href={localizedHomeHref} data-back-same-origin>{ui.article.back}</a>
+				<a class="cmd" href={localizedRssHref}>{ui.article.rss}</a>
+				<button
+					class="cmd"
+					type="button"
+					aria-label={ui.article.copyLink}
+					data-copy-text={canonical}
+					data-copy-success={ui.article.linkCopied}
+					data-copy-failure={ui.article.copyFailed}
+				>
+					{ui.article.copyLink}
+				</button>
+				<span class="cmd-feedback" aria-live="polite" data-copy-feedback-target hidden></span>
 			</div>
 		</div>
 
+		{#if !publicArticle}
 		<div class="article-hero-side">
 			<aside class="hero-card" aria-label={article.design.heroCardAria} style:--article-accent={articleAccent}>
 				<strong>{article.design.heroCardTitle}</strong>
@@ -221,17 +278,20 @@
 				</details>
 			{/if}
 
-			{#if !publicArticle}<ArticleRailCard {article} />{/if}
+			<ArticleRailCard {article} showStatus={false} />
 		</div>
+		{/if}
 	</section>
 
 	<main class="layout">
-		<aside class="toc article-toc article-toc--desktop" aria-label="Table of contents">
-			<h2>{article.design.tocTitle}</h2>
-			{#each article.toc as item, index (item.id + ':' + index)}
-				<a class:toc-l3={item.level === 3} class:toc-l2={item.level === 2} href={`#${item.id}`}>{item.text}</a>
-			{/each}
-		</aside>
+		{#if !shortPost}
+			<aside class="toc article-toc article-toc--desktop" aria-label="Table of contents">
+				<h2>{article.design.tocTitle}</h2>
+				{#each article.toc as item, index (item.id + ':' + index)}
+					<a class:toc-l3={item.level === 3} class:toc-l2={item.level === 2} href={`#${item.id}`}>{item.text}</a>
+				{/each}
+			</aside>
+		{/if}
 
 		<div class="article-column">
 			{#if showLunaSolSocialEmbeds}
@@ -259,6 +319,7 @@
 			{/if}
 			<article class="article-shell"><SafeHtml class="article-inner" html={article.html} /></article>
 
+			{#if canopyPost}{@render topicTags()}{/if}
 			<ArticleEndMeta {article} {site} {coAuthors} copy={ui.article} />
 			<ArticleResourceSections
 				{article}

@@ -7,6 +7,7 @@
 	import '../app.css';
 	import '../article-polish.css';
 	import '../canopy-theme.css';
+	import '../publication-polish.css';
 
 	onNavigate((navigation) => {
 		if (typeof document.startViewTransition !== 'function') return;
