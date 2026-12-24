@@ -99,8 +99,8 @@ The pictures and the text were made with AI, and the Amazon listings were filed 
 
 ## Where to get them
 
-- **Free:** [two pages to print](https://spicer067.gumroad.com/l/pixelboats-free-sample-pages?utm_source=blog&utm_medium=article&utm_campaign=pixelboats_story), in Letter and A4. Enter 0 at checkout.
-- **Print at home:** C$11.99 a book, or [all four for C$29.99](https://spicer067.gumroad.com/l/pixelboats-four-book-bundle?utm_source=blog&utm_medium=article&utm_campaign=pixelboats_story).
+- **Free:** [two pages to print](https://gumroad.com/l/pixelboats-free-sample-pages?utm_source=blog&utm_medium=article&utm_campaign=pixelboats_story), in Letter and A4. Enter 0 at checkout.
+- **Print at home:** C$11.99 a book, or [all four for C$29.99](https://gumroad.com/l/pixelboats-four-book-bundle?utm_source=blog&utm_medium=article&utm_campaign=pixelboats_story).
 - **Paperback:** C$13.99 each on Amazon.ca, or [all 192 pictures in one 434-page book](https://www.amazon.ca/dp/B0HX388P3P) for C$29.99.
 
 Paperbacks ordered now arrive after Christmas. The PDFs work tonight, if you have a printer and some crayons.
