@@ -29,6 +29,7 @@ tags:
 credits:
   - "Ryan Spice"
 related_posts:
+  - "cohere-transcribe-keyboard-dictation"
   - "where-the-tokens-went"
 references:
   - "Artificial Analysis: LLM leaderboard|https://artificialanalysis.ai/leaderboards/models"
@@ -41,6 +42,7 @@ references:
   - "BetaKit: Canada to invest up to $1.6 billion in Cohere|https://betakit.com/canada-to-invest-up-to-1-6-billion-in-ai-firm-cohere/"
   - "The Hub: the case against the investment|https://thehub.ca/2026/10/30/why-ottawas-cohere-ai-investment-is-a-major-red-flag/"
 further_reading:
+  - "The Good Cohere Model Is in My Keyboard|/2026/12/24/cohere-transcribe-keyboard-dictation/"
   - "Where My Tokens Went: Savant, Astra 6.3 and Helium|/2026/12/22/where-the-tokens-went/"
 ---
 
@@ -92,7 +94,7 @@ My complaint is narrower. Cohere has promised at least 1,000 new technical jobs 
 
 Nobody needs Cohere to beat Opus. Matching Mistral at 37 would change the conversation.
 
-Cohere can build a great model. Its speech model is excellent, and it's in my keyboard. That's tomorrow's post.
+Cohere can build a great model. Its speech model is excellent, and [I put it in my keyboard](/2026/12/24/cohere-transcribe-keyboard-dictation/).
 
 ## What I verified
 
