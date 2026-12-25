@@ -53,8 +53,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Install Playwright browsers
-        run: pnpm exec playwright install chromium --with-deps
+      # One unit test renders a Mermaid diagram in headless Chromium. The runner image
+      # already has its system libraries, so skip the apt upgrade and extra fonts.
+      - name: Install headless Chromium
+        run: pnpm exec playwright install chromium --only-shell
 
       - name: Audit source contract
         run: pnpm run audit:files
